@@ -1,0 +1,3 @@
+- Fernando San Martin Woerner <fsanmartin@iternova.cl>
+- Jorge Elena Poblet
+- Edilio Escalona Almira
