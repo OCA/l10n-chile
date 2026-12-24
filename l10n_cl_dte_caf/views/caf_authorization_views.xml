@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl> -->
+<!-- License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="l10n_cl_caf_authorization_view_list" model="ir.ui.view">
+        <field name="name">l10n_cl.caf.authorization.list</field>
+        <field name="model">l10n_cl.caf.authorization</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field
+                    name="sii_environment"
+                    groups="l10n_cl_dte_base.group_dte_manager"
+                />
+                <field name="document_code" />
+                <field name="folio_start" />
+                <field name="folio_end" />
+                <field name="date_from" optional="hide" />
+                <field name="date_to" optional="show" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'validated'"
+                    decoration-muted="state == 'revoked'"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="l10n_cl_caf_authorization_view_search" model="ir.ui.view">
+        <field name="name">l10n_cl.caf.authorization.search</field>
+        <field name="model">l10n_cl.caf.authorization</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="issuer_vat" />
+                <field name="document_code" />
+                <field name="company_id" />
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="validated"
+                    string="Validated"
+                    domain="[('state', '=', 'validated')]"
+                />
+                <filter
+                    name="revoked"
+                    string="Revoked"
+                    domain="[('state', '=', 'revoked')]"
+                />
+                <group string="Group By">
+                    <filter
+                        name="group_document_code"
+                        string="Document Type"
+                        context="{'group_by': 'document_code'}"
+                    />
+                    <filter
+                        name="group_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="l10n_cl_caf_authorization_view_form" model="ir.ui.view">
+        <field name="name">l10n_cl.caf.authorization.form</field>
+        <field name="model">l10n_cl.caf.authorization</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <button
+                        name="action_validate_authorization"
+                        type="object"
+                        string="Validate"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                        groups="l10n_cl_dte_base.group_dte_manager"
+                    />
+                    <button
+                        name="action_revoke_authorization"
+                        type="object"
+                        string="Revoke"
+                        invisible="state != 'validated'"
+                        groups="l10n_cl_dte_base.group_dte_manager"
+                        confirm="Revoke this CAF? Its folios will no longer be used."
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="state != 'validated'"
+                    >
+                        Checked: file structure, RSA key pair, folio range, issuer
+                        RUT and SII validity. The SII signature (FRMA) is not
+                        verified locally.
+                    </div>
+                    <group>
+                        <group string="Authorization">
+                            <field name="name" readonly="state != 'draft'" />
+                            <field
+                                name="company_id"
+                                readonly="state != 'draft'"
+                                groups="base.group_multi_company"
+                            />
+                            <field
+                                name="sii_environment"
+                                readonly="state != 'draft'"
+                                groups="l10n_cl_dte_base.group_dte_manager"
+                            />
+                            <field name="is_synthetic" invisible="not is_synthetic" />
+                            <field name="document_code" readonly="state != 'draft'" />
+                            <field name="issuer_vat" readonly="state != 'draft'" />
+                        </group>
+                        <group string="Folio Range and Validity">
+                            <field name="folio_start" readonly="state != 'draft'" />
+                            <field name="folio_end" readonly="state != 'draft'" />
+                            <field name="date_from" readonly="state != 'draft'" />
+                            <field name="date_to" readonly="state != 'draft'" />
+                        </group>
+                    </group>
+                    <group
+                        string="File and Validation"
+                        groups="l10n_cl_dte_base.group_dte_manager"
+                    >
+                        <group>
+                            <field
+                                name="caf_file"
+                                filename="caf_filename"
+                                readonly="state != 'draft'"
+                            />
+                            <field name="caf_filename" invisible="1" />
+                            <field name="caf_digest" />
+                        </group>
+                        <group>
+                            <field name="caf_key_id" />
+                            <field name="validated_at" />
+                            <field name="validated_by" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="l10n_cl_caf_authorization_action" model="ir.actions.act_window">
+        <field name="name">CAF Authorizations</field>
+        <field name="res_model">l10n_cl.caf.authorization</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="l10n_cl_caf_authorization_view_search" />
+    </record>
+    <menuitem
+        id="l10n_cl_caf_authorization_menu"
+        name="CAF Authorizations"
+        parent="account.menu_finance_receivables"
+        action="l10n_cl_caf_authorization_action"
+        groups="l10n_cl_dte_base.group_dte_user"
+        sequence="50"
+    />
+</odoo>

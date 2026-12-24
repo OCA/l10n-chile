@@ -11,9 +11,11 @@
     "license": "AGPL-3",
     "development_status": "Beta",
     "depends": ["l10n_cl_dte_base"],
+    "external_dependencies": {"python": ["cryptography"]},
     "data": [
         "security/l10n_cl_caf_authorization_security.xml",
         "security/ir.model.access.csv",
+        "views/caf_authorization_views.xml",
     ],
     "installable": True,
     "application": False,
