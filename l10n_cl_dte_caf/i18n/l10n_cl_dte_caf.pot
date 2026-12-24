@@ -32,6 +32,22 @@ msgid "A validated CAF is immutable."
 msgstr ""
 
 #. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_form
+msgid "Authorization"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model:ir.actions.act_window,name:l10n_cl_dte_caf.l10n_cl_caf_authorization_action
+#: model:ir.ui.menu,name:l10n_cl_dte_caf.l10n_cl_caf_authorization_menu
+msgid "CAF Authorizations"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__caf_key_id
+msgid "CAF Key ID"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 msgid "CAF authorizations cannot be deleted."
@@ -76,7 +92,25 @@ msgstr ""
 #. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "CAF folio values must be integers."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "CAF folio values must be positive."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 msgid "CAF state and integrity metadata are protected."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "CAF validation metadata cannot be set on creation."
 msgstr ""
 
 #. module: l10n_cl_dte_caf
@@ -106,6 +140,14 @@ msgid "Certification"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_form
+msgid ""
+"Checked: file structure, RSA key pair, folio range, issuer\n"
+"                        RUT and SII validity. The SII signature (FRMA) is not\n"
+"                        verified locally."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__company_id
 msgid "Company"
 msgstr ""
@@ -118,6 +160,12 @@ msgstr ""
 #. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "DTD and entity declarations are not allowed in a CAF."
 msgstr ""
 
 #. module: l10n_cl_dte_caf
@@ -146,8 +194,19 @@ msgid "Document Code"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_search
+msgid "Document Type"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__state__draft
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_search
 msgid "Draft"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_form
+msgid "File and Validation"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
@@ -156,8 +215,18 @@ msgid "Folio End"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_form
+msgid "Folio Range and Validity"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__folio_start
 msgid "Folio Start"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_search
+msgid "Group By"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
@@ -186,8 +255,23 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,help:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__date_to
+msgid ""
+"Last day the folios of this CAF can be used. For documents that grant VAT "
+"credit (33, 43, 46, 56 and 61), validation sets it at the latest to the day "
+"before six months after the authorization date, because the SII rejects "
+"folios of a CAF older than six months."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__name
 msgid "Name"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "Only RSA CAF key pairs are supported."
 msgstr ""
 
 #. module: l10n_cl_dte_caf
@@ -197,8 +281,36 @@ msgid "Only a DTE manager can manage CAF authorizations."
 msgstr ""
 
 #. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "Only a draft CAF can be validated."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "Only a validated CAF can be revoked."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__sii_environment__production
 msgid "Production"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_form
+msgid "Revoke"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_form
+msgid "Revoke this CAF? Its folios will no longer be used."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__state__revoked
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_search
+msgid "Revoked"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
@@ -217,6 +329,11 @@ msgid "State"
 msgstr ""
 
 #. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_search
+msgid "Status"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 msgid "Synthetic CAF authorizations can only use Demo."
@@ -230,7 +347,114 @@ msgstr ""
 #. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF DA or FRMA section is missing."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF RSA key pair does not match its DA."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF authorization date does not match its DA."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF authorization date is in the future."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF authorization date is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF contains invalid encoded key material."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF document type does not match its DA."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF file is not well-formed XML."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF folio range does not match its DA."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid ""
+"The CAF folio range overlaps another active authorization of this company or"
+" its branches."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF has expired."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF is missing required DA values."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF issuer RUT does not match its DA."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF issuer RUT does not match the company."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF must include its RSA key pair."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF root element must be AUTORIZACION."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 msgid "The stored CAF content does not match its registered SHA-256."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid ""
+"This CAF expired on %(date)s. The SII accepts folios of documents that grant"
+" VAT credit only for six months after the CAF authorization date. Request a "
+"new CAF."
 msgstr ""
 
 #. module: l10n_cl_dte_caf
@@ -238,4 +462,31 @@ msgstr ""
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 #: model:ir.model.constraint,message:l10n_cl_dte_caf.constraint_l10n_cl_caf_authorization_caf_company_digest_uniq
 msgid "This CAF file is already registered for the company."
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "Unsupported CAF signature algorithm: %s"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_form
+msgid "Validate"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__state__validated
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.l10n_cl_caf_authorization_view_search
+msgid "Validated"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__validated_at
+msgid "Validated At"
+msgstr ""
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__validated_by
+msgid "Validated By"
 msgstr ""
