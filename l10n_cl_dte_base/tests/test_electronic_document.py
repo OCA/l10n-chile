@@ -1,8 +1,11 @@
 # Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from psycopg2 import IntegrityError
+
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import new_test_user
+from odoo.tools import mute_logger
 
 from .common import DteTestCase
 
@@ -80,6 +83,39 @@ class TestElectronicDocument(DteTestCase):
 
         self.assertEqual(document.preparation_state, "draft")
         self.assertFalse(document.folio)
+
+    def number_document(self, folio):
+        document = self.create_document()
+        caf = self.create_artifact(document, "caf_source")
+        document.action_record_transition(
+            "authorized", "caf_validated", artifact_id=caf.id
+        )
+        document.action_record_transition(
+            "numbered", "folio_reserved", folio_number=folio
+        )
+        return document
+
+    def test_folio_is_unique_per_sii_environment(self):
+        demo = self.number_document(1)
+        self.company.dte_sii_environment = "certification"
+        # Each SII environment numbers its folios independently.
+        certification = self.number_document(1)
+        self.assertEqual((demo.folio, certification.folio), (1, 1))
+        self.assertEqual(
+            (demo.sii_environment, certification.sii_environment),
+            ("demo", "certification"),
+        )
+        with (
+            mute_logger("odoo.sql_db"),
+            self.assertRaises(IntegrityError),
+            self.env.cr.savepoint(),
+        ):
+            self.number_document(1)
+        self.env.cr.execute(
+            "SELECT 1 FROM pg_indexes WHERE indexname = %s",
+            ["l10n_cl_electronic_document_folio_uniq"],
+        )
+        self.assertFalse(self.env.cr.fetchone())
 
     def test_invalid_audit_event_rolls_back_state(self):
         document = self.create_document()
