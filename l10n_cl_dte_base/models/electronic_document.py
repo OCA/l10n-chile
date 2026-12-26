@@ -5,6 +5,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import SQL
+from odoo.tools.sql import drop_index
 
 _PREPARATION_TRANSITIONS = {
     "draft": {"authorized"},
@@ -109,12 +110,17 @@ class ElectronicDocument(models.Model):
     event_ids = fields.One2many("l10n_cl.electronic.event", "document_id")
 
     def init(self):
-        """Index reserved folios while ignoring the unnumbered zero value."""
+        """Index reserved folios while ignoring the unnumbered zero value.
+
+        Each SII environment numbers its folios independently, so the index
+        includes the environment. The former index without it is dropped.
+        """
+        drop_index(self.env.cr, "l10n_cl_electronic_document_folio_uniq", self._table)
         self.env.cr.execute(
             SQL(
                 "CREATE UNIQUE INDEX IF NOT EXISTS %s ON %s "
-                "(company_id, document_code, folio) WHERE folio > 0",
-                SQL.identifier("l10n_cl_electronic_document_folio_uniq"),
+                "(company_id, sii_environment, document_code, folio) WHERE folio > 0",
+                SQL.identifier("l10n_cl_electronic_document_env_folio_uniq"),
                 SQL.identifier(self._table),
             )
         )
