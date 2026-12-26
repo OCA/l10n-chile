@@ -19,6 +19,10 @@ class CafTestCase(DteTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.caf_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        # A second key builds a distinct CAF file with the same folio range.
+        cls.other_caf_key = rsa.generate_private_key(
+            public_exponent=65537, key_size=2048
+        )
         cls.company.partner_id.vat = SYNTHETIC_RUT
 
     def build_caf_xml(

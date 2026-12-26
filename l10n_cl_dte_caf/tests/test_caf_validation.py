@@ -192,9 +192,10 @@ class TestCafValidation(CafTestCase):
         )
         self.assertFalse(branch.vat)
         self.dte_manager.sudo().write({"company_ids": [(4, branch.id)]})
-        caf_bytes = self.build_caf_xml()
-        parent_caf = self.create_caf(caf_bytes=caf_bytes)
-        branch_caf = self.create_caf(company=branch, caf_bytes=caf_bytes)
+        parent_caf = self.create_caf()
+        branch_caf = self.create_caf(
+            company=branch, caf_bytes=self.build_caf_xml(key=self.other_caf_key)
+        )
         parent_caf.action_validate_authorization()
         with self.assertRaises(ValidationError):
             branch_caf.action_validate_authorization()
@@ -221,10 +222,12 @@ class TestCafValidation(CafTestCase):
             company_id=branch.id,
             company_ids=[(6, 0, branch.ids)],
         )
-        caf_bytes = self.build_caf_xml()
-        parent_caf = self.create_caf(caf_bytes=caf_bytes, user=parent_manager)
+        parent_caf = self.create_caf(user=parent_manager)
+        # The same range from a distinct file: the same file is rejected.
         branch_caf = self.create_caf(
-            company=branch, caf_bytes=caf_bytes, user=branch_manager
+            company=branch,
+            caf_bytes=self.build_caf_xml(key=self.other_caf_key),
+            user=branch_manager,
         )
         # The branch manager cannot read the parent's CAF, yet its validation
         # must still see that the range is already active.

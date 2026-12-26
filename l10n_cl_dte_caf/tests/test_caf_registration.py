@@ -113,6 +113,38 @@ class TestCafRegistration(DteTestCase):
             caf.write({"company_id": other_company.id})
         self.assertEqual(caf.company_id, self.company)
 
+    def test_same_file_rejected_in_parent_and_branch(self):
+        branch = self.env["res.company"].create(
+            {"name": "CAF digest branch", "parent_id": self.company.id}
+        )
+        branch_manager = new_test_user(
+            self.env,
+            login="caf-digest-branch-manager",
+            groups="base.group_user,l10n_cl_dte_base.group_dte_manager",
+            company_id=branch.id,
+            company_ids=[(6, 0, branch.ids)],
+        )
+        self._caf_model().create(self._values())
+        branch_model = (
+            self.env["l10n_cl.caf.authorization"]
+            .with_user(branch_manager)
+            .with_company(branch)
+        )
+        # Branches share the RUT of their root company, and a branch manager
+        # who cannot read the root company's CAF is rejected too.
+        with (
+            self.assertRaisesRegex(ValidationError, "sharing its RUT"),
+            self.env.cr.savepoint(),
+        ):
+            branch_model.create(self._values(company_id=branch.id))
+        other = branch_model.create(
+            self._values(company_id=branch.id, caf_file=base64.b64encode(b"other"))
+        )
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            other.write(
+                {"caf_file": base64.b64encode(b"synthetic registration payload")}
+            )
+
     def test_document_code_is_normalized(self):
         caf = self._caf_model().create(self._values(document_code=" 33 "))
         self.assertEqual(caf.document_code, "33")

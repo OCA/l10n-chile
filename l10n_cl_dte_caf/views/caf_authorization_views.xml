@@ -122,6 +122,10 @@
                             <field name="folio_end" readonly="state != 'draft'" />
                             <field name="date_from" readonly="state != 'draft'" />
                             <field name="date_to" readonly="state != 'draft'" />
+                            <field
+                                name="folio_available_count"
+                                invisible="state != 'validated'"
+                            />
                         </group>
                     </group>
                     <group
@@ -143,6 +147,18 @@
                             <field name="validated_by" />
                         </group>
                     </group>
+                    <notebook invisible="not folio_ids">
+                        <page name="folios" string="Folios">
+                            <field name="folio_ids">
+                                <list>
+                                    <field name="number" />
+                                    <field name="document_id" />
+                                    <field name="state" />
+                                    <field name="reserved_at" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
