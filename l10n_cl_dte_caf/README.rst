@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ===============
 Chile - DTE CAF
 ===============
@@ -17,7 +13,7 @@ Chile - DTE CAF
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--chile-lightgray.png?logo=github
@@ -35,7 +31,9 @@ Chile - DTE CAF
 Registers and validates Chilean folio authorizations (CAF) by company,
 document type and SII environment. Protects the file, records its
 SHA-256 digest and activates its folio range only after the file passes
-validation.
+validation. Reserves folios of a validated CAF for electronic documents,
+never reusing a number within the RUT of the root company and its
+branches.
 
 **Table of contents**
 
@@ -47,9 +45,10 @@ Use Cases / Context
 
 Folio authorizations (CAF) are the SII evidence that later features use
 to reserve folios and issue DTE. This addon registers a CAF file once
-per company, records its SHA-256 digest so later changes can be
-detected, and validates it before its folio range becomes active. Folio
-reservation is a separate follow-up feature.
+per RUT, that is once in a root company and its branches, records its
+SHA-256 digest so later changes can be detected, and validates it before
+its folio range becomes active. It then reserves folios of that range
+for electronic documents, so that no folio number is ever issued twice.
 
 Usage
 =====
@@ -59,8 +58,9 @@ Assign **DTE Manager** to users who register and validate CAF files and
 allowed companies. CAF authorizations are under *Invoicing / Accounting
 > Customers > CAF Authorizations*, which is visible to Invoicing users.
 
-Upload the CAF file downloaded from the SII and click **Validate**.
-Validation checks that:
+Upload the CAF file downloaded from the SII and click **Validate**. A
+CAF file can be registered only once in a root company and its branches,
+because they share the same RUT. Validation checks that:
 
 - the file is a well-formed CAF without DTD or entity declarations;
 - its RSA private key, public key and the DA public key are one key
@@ -82,8 +82,24 @@ trusted because it is downloaded from the SII. Do not load CAF files
 from other sources.
 
 A validated CAF cannot be changed. **Revoke** withdraws it and frees its
-folio range. Folio reservation for DTE issuance is a separate follow-up
-feature.
+folio range for another CAF, but folios it already reserved are never
+reused.
+
+Issuance features reserve folios through ``action_reserve_folio``, which
+takes a draft electronic document and a reservation key. It assigns the
+lowest free folio of the CAF, records the CAF as evidence on the
+document and moves it to *Folio Reserved*. Calling it again with the
+same key and document returns the same folio, so a retried request never
+takes a second number. A folio number is unique per document type and
+SII environment across the root company and its branches, so a branch
+never reuses a folio of its root company. If two transactions reserve
+the same folio at once, one of them fails with a serialization error and
+Odoo retries it.
+
+Reserved folios are listed under *Invoicing / Accounting > Customers >
+Reserved Folios*. A folio is marked as issued once its document is
+signed, or voided with a reason if it will not be used. Voided folios
+are not reused.
 
 Bug Tracker
 ===========

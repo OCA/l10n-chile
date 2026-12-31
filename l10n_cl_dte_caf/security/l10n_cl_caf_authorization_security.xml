@@ -7,4 +7,10 @@
         <field name="groups" eval="[(4, ref('l10n_cl_dte_base.group_dte_user'))]" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="l10n_cl_caf_folio_rule_company" model="ir.rule">
+        <field name="name">CAF folios: allowed companies</field>
+        <field name="model_id" ref="model_l10n_cl_caf_folio" />
+        <field name="groups" eval="[(4, ref('l10n_cl_dte_base.group_dte_user'))]" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

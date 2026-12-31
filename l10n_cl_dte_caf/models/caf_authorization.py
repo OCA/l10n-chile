@@ -132,16 +132,26 @@ class CafAuthorization(models.Model):
 
     @api.model
     def _check_duplicate_digest(self, company_id, digest, exclude_id=False):
-        if self.search_count(
+        """Reject a CAF file already registered in the company tree.
+
+        Branches report to the SII with the RUT of their root company, so a CAF
+        file belongs to one company of that tree. The search ignores record
+        rules: a branch user must not register a file of its root company.
+        """
+        root = self.env["res.company"].sudo().browse(company_id).root_id
+        if self.sudo().search_count(
             [
-                ("company_id", "=", company_id),
+                ("company_id", "child_of", root.id),
                 ("caf_digest", "=", digest),
                 ("id", "!=", exclude_id),
             ],
             limit=1,
         ):
             raise ValidationError(
-                self.env._("This CAF file is already registered for the company.")
+                self.env._(
+                    "This CAF file is already registered for the company or "
+                    "another company sharing its RUT."
+                )
             )
 
     @api.model_create_multi
